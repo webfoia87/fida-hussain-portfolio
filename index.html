@@ -10,7 +10,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 
   <style>
     * {
@@ -20,17 +20,16 @@
     }
 
     :root {
-      --navy: #041329;
-      --navy-light: #0b203c;
+      --navy: #031126;
+      --navy-light: #0a1d36;
       --lime: #b8f52e;
       --white: #f8f9fc;
-      --muted: #aeb9c9;
+      --muted: #b6c1d0;
       --orange: #ff7028;
     }
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 100px;
     }
 
     body {
@@ -42,30 +41,27 @@
 
     a {
       color: inherit;
+      text-decoration: none;
     }
 
     /* NAVBAR */
 
     .navbar {
-      min-height: 92px;
+      min-height: 94px;
       padding: 0 5.5%;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 25px;
-      border-bottom: 1px solid rgba(184,245,46,.55);
-      position: sticky;
-      top: 0;
-      z-index: 100;
+      border-bottom: 1px solid rgba(184,245,46,.5);
+      position: relative;
+      z-index: 20;
       background: rgba(3,15,34,.97);
-      backdrop-filter: blur(14px);
     }
 
     .brand {
       display: flex;
       align-items: center;
       gap: 13px;
-      text-decoration: none;
       font-size: 25px;
       font-weight: 800;
       white-space: nowrap;
@@ -73,33 +69,26 @@
 
     .brand-icon {
       color: var(--orange);
-      font-size: 43px;
+      font-size: 47px;
       font-weight: 800;
       font-style: italic;
       line-height: 1;
     }
 
-    .brand-first {
-      color: var(--white);
-    }
-
-    .brand-last {
+    .brand-name span {
       color: var(--lime);
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      justify-content: center;
       gap: 30px;
     }
 
     .nav-links a {
-      text-decoration: none;
       font-size: 15px;
       font-weight: 600;
       transition: .25s;
-      white-space: nowrap;
     }
 
     .nav-links a:hover {
@@ -116,7 +105,7 @@
     .nav-cta {
       background: var(--lime);
       color: #071426 !important;
-      padding: 14px 22px;
+      padding: 15px 23px;
       border-radius: 30px;
       font-weight: 800 !important;
     }
@@ -132,7 +121,7 @@
       position: relative;
       overflow: hidden;
       background:
-        radial-gradient(ellipse at 82% 50%, rgba(53,130,20,.18), transparent 38%),
+        radial-gradient(ellipse at 78% 48%, rgba(40,115,30,.2), transparent 38%),
         var(--navy);
     }
 
@@ -143,29 +132,27 @@
       opacity: .07;
       pointer-events: none;
       background-image:
-        linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px);
+        linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px);
       background-size: 55px 55px;
     }
 
     .hero-content {
-      width: 100%;
-      max-width: 1500px;
-      min-height: 690px;
+      max-width: 1550px;
+      min-height: 700px;
       margin: auto;
-      padding: 55px 5.5% 55px;
+      padding: 65px 5.5% 55px;
       display: grid;
-      grid-template-columns: 1.05fr .95fr;
+      grid-template-columns: 1.12fr .88fr;
       align-items: center;
-      gap: 25px;
+      gap: 15px;
       position: relative;
-      z-index: 1;
+      z-index: 2;
     }
 
     .hero-text {
       position: relative;
       z-index: 5;
-      padding-bottom: 10px;
     }
 
     .eyebrow {
@@ -174,127 +161,161 @@
       gap: 12px;
       border: 1px solid var(--lime);
       border-radius: 30px;
-      padding: 10px 19px;
+      padding: 11px 19px;
       font-size: 14px;
-      margin-bottom: 25px;
-      box-shadow: 0 0 18px rgba(184,245,46,.12);
+      margin-bottom: 27px;
+      box-shadow: 0 0 20px rgba(184,245,46,.12);
     }
 
     .eyebrow-dot {
-      height: 12px;
-      width: 12px;
-      flex-shrink: 0;
+      width: 13px;
+      height: 13px;
       background: var(--lime);
       border-radius: 50%;
-      box-shadow: 0 0 12px var(--lime);
+      box-shadow: 0 0 13px var(--lime);
     }
 
     h1 {
-      font-size: clamp(48px, 5.1vw, 76px);
-      line-height: 1.06;
-      letter-spacing: -3px;
+      font-size: clamp(45px, 4.5vw, 70px);
+      line-height: 1.12;
+      letter-spacing: -2.8px;
       font-weight: 800;
-      max-width: 760px;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
+      max-width: 800px;
     }
 
-    h1 span {
-      color: var(--lime);
+    .heading-line {
+      display: block;
+      white-space: nowrap;
+    }
+
+    .heading-highlight {
+      display: inline-block;
+      color: #061426;
+      background: var(--lime);
+      padding: 0 12px 4px;
+      border-radius: 7px;
     }
 
     .hero-subtitle {
-      font-size: 27px;
+      font-size: clamp(22px, 2.2vw, 29px);
       line-height: 1.3;
-      font-weight: 700;
-      margin-bottom: 18px;
+      font-weight: 800;
+      margin-bottom: 20px;
     }
 
     .description {
-      max-width: 590px;
+      max-width: 650px;
       color: var(--muted);
-      font-size: 17px;
-      line-height: 1.7;
-      margin-bottom: 28px;
-    }
-
-    .features {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 18px;
+      font-size: 18px;
+      line-height: 1.65;
       margin-bottom: 32px;
     }
 
-    .feature {
+    /* STATISTICS */
+
+    .stats {
       display: flex;
       align-items: center;
-      gap: 11px;
-      padding-right: 18px;
-      border-right: 1px solid rgba(184,245,46,.55);
+      gap: 25px;
+      margin-bottom: 37px;
     }
 
-    .feature:last-child {
+    .stat {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-right: 24px;
+      border-right: 2px solid rgba(184,245,46,.6);
+    }
+
+    .stat:last-child {
       border-right: none;
+      padding-right: 0;
     }
 
-    .feature-icon {
+    .stat-icon {
       color: var(--lime);
-      font-size: 27px;
+      font-size: 37px;
+      line-height: 1;
       font-weight: 800;
     }
 
-    .feature strong {
+    .stat strong {
       display: block;
-      font-size: 15px;
+      font-size: clamp(19px, 2vw, 27px);
+      line-height: 1.2;
+      white-space: nowrap;
     }
 
-    .feature small {
+    .stat small {
       display: block;
       color: var(--muted);
-      font-size: 12px;
-      margin-top: 3px;
+      font-size: 13px;
+      margin-top: 4px;
+      white-space: nowrap;
     }
+
+    /* BUTTONS */
 
     .hero-buttons {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 22px;
+      gap: 24px;
     }
 
     .btn {
-      text-decoration: none;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      padding: 17px 27px;
-      border-radius: 35px;
+      gap: 11px;
+      padding: 18px 29px;
+      border-radius: 40px;
+      font-size: 16px;
       font-weight: 800;
-      font-size: 15px;
       transition: .25s;
     }
 
     .btn-primary {
-      color: #071426;
+      color: #061426;
       background: var(--lime);
-      box-shadow: 0 0 25px rgba(184,245,46,.20);
+      box-shadow: 0 0 28px rgba(184,245,46,.23);
     }
 
     .btn-primary:hover {
       transform: translateY(-4px);
-      box-shadow: 0 0 35px rgba(184,245,46,.4);
+      box-shadow: 0 0 38px rgba(184,245,46,.42);
     }
 
     .btn-secondary {
-      border: 1px solid rgba(255,255,255,.45);
+      padding: 0;
+      background: transparent;
+      color: var(--white);
+    }
+
+    .play-icon {
+      width: 49px;
+      height: 49px;
+      border: 2px solid white;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      transition: .25s;
     }
 
     .btn-secondary:hover {
+      color: var(--lime);
+    }
+
+    .btn-secondary:hover .play-icon {
       border-color: var(--lime);
       color: var(--lime);
     }
 
-    /* HERO IMAGE AREA */
+    /* PROFILE VISUAL */
 
     .hero-visual {
       min-height: 600px;
@@ -307,123 +328,141 @@
 
     .diagonal-shape {
       position: absolute;
-      z-index: -2;
+      z-index: -1;
       width: 250px;
-      height: 720px;
+      height: 780px;
       right: 0;
-      top: -65px;
-      transform: skewX(-34deg);
+      top: -80px;
+      transform: skewX(-36deg);
       background: linear-gradient(
         180deg,
-        rgba(184,245,46,.23),
-        rgba(26,91,37,.08)
+        rgba(184,245,46,.19),
+        rgba(38,105,32,.04)
       );
-      border-left: 2px solid rgba(184,245,46,.25);
+      border-left: 2px solid rgba(184,245,46,.35);
     }
 
     .green-glow {
       position: absolute;
-      z-index: -3;
-      width: 490px;
-      height: 490px;
-      bottom: 65px;
+      width: 510px;
+      height: 510px;
       left: 50%;
+      bottom: 65px;
       transform: translateX(-50%);
       border-radius: 50%;
-      background: rgba(104,220,20,.30);
-      filter: blur(100px);
+      background: rgba(105,220,20,.34);
+      filter: blur(105px);
+      z-index: -1;
     }
 
     .green-circle {
       position: absolute;
-      z-index: -1;
-      width: min(430px, 85%);
-      aspect-ratio: 1;
-      border: 5px solid rgba(184,245,46,.85);
-      border-radius: 50%;
-      bottom: 105px;
+      width: 455px;
+      height: 455px;
       left: 50%;
+      bottom: 100px;
       transform: translateX(-50%);
-      background: radial-gradient(
-        circle,
-        rgba(112,215,28,.27),
-        rgba(30,90,25,.12) 65%,
-        transparent 70%
-      );
+      border: 6px solid rgba(184,245,46,.85);
+      border-radius: 50%;
       box-shadow:
-        0 0 25px rgba(184,245,46,.65),
-        0 0 85px rgba(80,190,20,.38),
-        inset 0 0 50px rgba(184,245,46,.12);
+        0 0 30px rgba(184,245,46,.7),
+        0 0 90px rgba(80,190,20,.45),
+        inset 0 0 55px rgba(184,245,46,.15);
+      z-index: -1;
     }
 
     .profile-photo {
       position: relative;
       z-index: 2;
-      display: block;
       width: 100%;
-      max-width: 610px;
-      max-height: 650px;
-      height: 600px;
+      max-width: 620px;
+      height: 630px;
       object-fit: contain;
-      object-position: center bottom;
+      object-position: bottom center;
       filter: drop-shadow(0 12px 28px rgba(0,0,0,.28));
     }
 
-    .signature {
-      position: absolute;
-      z-index: 5;
-      right: 1%;
-      bottom: 32px;
-      font-size: clamp(22px, 2.2vw, 31px);
-      font-style: italic;
-      font-weight: 600;
-      transform: rotate(-7deg);
-      border-bottom: 4px solid var(--lime);
-      padding-bottom: 7px;
-      text-shadow: 0 3px 12px rgba(0,0,0,.5);
-    }
+    /* FLOATING CARDS */
 
     .floating-card {
       position: absolute;
-      z-index: 6;
-      padding: 15px 18px;
-      border: 1px solid rgba(184,245,46,.6);
-      border-radius: 14px;
-      background: rgba(5,20,43,.88);
+      z-index: 4;
+      min-width: 145px;
+      padding: 14px 16px;
+      background: rgba(4,19,41,.94);
+      border: 1px solid rgba(184,245,46,.65);
+      border-radius: 15px;
       backdrop-filter: blur(12px);
-      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+      box-shadow: 0 12px 30px rgba(0,0,0,.25);
     }
 
     .floating-card strong {
       display: block;
       color: var(--lime);
-      font-size: 18px;
+      font-size: 19px;
+      line-height: 1.2;
     }
 
     .floating-card small {
+      display: block;
       color: var(--muted);
       font-size: 12px;
+      margin-top: 5px;
     }
 
-    .card-one {
-      top: 80px;
+    .card-meta {
+      top: 75px;
       left: -5px;
-      transform: rotate(-8deg);
+      transform: rotate(-9deg);
     }
 
-    .card-two {
-      top: 245px;
-      right: -5px;
+    .card-roas {
+      top: 205px;
+      right: -25px;
       transform: rotate(5deg);
+      min-width: 155px;
+    }
+
+    .card-sales {
+      right: -15px;
+      bottom: 145px;
+      transform: rotate(-3deg);
+    }
+
+    .card-icon {
+      font-size: 27px;
+      margin-bottom: 5px;
+      color: var(--lime);
+    }
+
+    .meta-symbol {
+      color: #1685ff;
+      font-size: 35px;
+      line-height: 1;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .signature {
+      position: absolute;
+      z-index: 5;
+      right: 0;
+      bottom: 25px;
+      font-family: 'Caveat', cursive;
+      font-size: 47px;
+      font-weight: 700;
+      transform: rotate(-7deg);
+      border-bottom: 4px solid var(--lime);
+      padding: 0 8px 5px;
+      white-space: nowrap;
     }
 
     /* TRUST STRIP */
 
     .trust-strip {
       max-width: 1450px;
-      margin: 0 auto;
-      padding: 12px 5% 35px;
-      text-align: center;
+      margin: auto;
+      padding: 5px 5% 28px;
       position: relative;
       z-index: 3;
     }
@@ -431,10 +470,12 @@
     .trust-heading {
       display: flex;
       align-items: center;
-      gap: 22px;
       justify-content: center;
-      margin-bottom: 25px;
+      gap: 23px;
+      margin-bottom: 26px;
       font-weight: 700;
+      font-size: 18px;
+      white-space: nowrap;
     }
 
     .trust-heading::before,
@@ -442,7 +483,7 @@
       content: "";
       flex: 1;
       height: 1px;
-      background: rgba(184,245,46,.55);
+      background: rgba(184,245,46,.6);
     }
 
     .platforms {
@@ -453,19 +494,27 @@
       gap: 25px;
     }
 
-    .platforms span {
-      font-size: 21px;
-      font-weight: 700;
-      color: rgba(255,255,255,.88);
+    .platform {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255,255,255,.92);
+      font-size: 23px;
+      font-weight: 800;
       white-space: nowrap;
+    }
+
+    .platform-symbol {
+      font-size: 31px;
+      font-weight: 800;
     }
 
     /* GENERAL SECTIONS */
 
     .section {
-      padding: 100px 7%;
       max-width: 1450px;
       margin: auto;
+      padding: 100px 7%;
     }
 
     .section-heading {
@@ -481,7 +530,7 @@
     }
 
     .section-heading h2 {
-      font-size: clamp(34px, 4vw, 48px);
+      font-size: clamp(34px, 4vw, 49px);
       margin-top: 14px;
     }
 
@@ -492,7 +541,7 @@
     .section-heading p {
       color: var(--muted);
       margin: 15px auto 0;
-      max-width: 600px;
+      max-width: 650px;
       line-height: 1.7;
     }
 
@@ -518,7 +567,7 @@
     .service-card {
       background: linear-gradient(145deg, #102542, #07172d);
       border: 1px solid rgba(184,245,46,.15);
-      border-radius: 15px;
+      border-radius: 17px;
       padding: 35px 27px;
       transition: .3s;
     }
@@ -529,7 +578,7 @@
     }
 
     .service-card .icon {
-      font-size: 32px;
+      font-size: 34px;
       margin-bottom: 20px;
       color: var(--lime);
     }
@@ -601,7 +650,7 @@
 
     footer {
       text-align: center;
-      padding: 25px;
+      padding: 27px;
       color: var(--muted);
       border-top: 1px solid rgba(184,245,46,.2);
       font-size: 13px;
@@ -609,14 +658,13 @@
 
     /* TABLET */
 
-    @media (max-width: 1050px) {
+    @media (max-width: 1100px) {
       .navbar {
         padding: 18px 4%;
-        gap: 15px;
       }
 
       .nav-links {
-        gap: 15px;
+        gap: 16px;
       }
 
       .nav-links a {
@@ -624,40 +672,48 @@
       }
 
       .hero-content {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: 1.1fr .9fr;
         padding-left: 4%;
         padding-right: 4%;
       }
 
       h1 {
-        font-size: clamp(43px, 5vw, 62px);
+        font-size: clamp(43px, 5vw, 58px);
       }
 
-      .hero-visual {
-        min-height: 550px;
+      .stats {
+        gap: 14px;
+      }
+
+      .stat {
+        gap: 7px;
+        padding-right: 12px;
+      }
+
+      .stat-icon {
+        font-size: 29px;
       }
 
       .profile-photo {
-        height: 550px;
+        max-width: 510px;
       }
 
-      .card-one {
-        left: 0;
+      .card-roas {
+        right: 0;
       }
 
-      .card-two {
+      .card-sales {
         right: 0;
       }
     }
 
-    /* MOBILE */
+    /* MOBILE / TABLET */
 
     @media (max-width: 800px) {
       .navbar {
-        position: relative;
-        flex-direction: column;
+        flex-wrap: wrap;
         justify-content: center;
-        gap: 15px;
+        gap: 17px;
         padding: 18px 15px;
       }
 
@@ -665,7 +721,7 @@
         width: 100%;
         justify-content: center;
         flex-wrap: wrap;
-        gap: 12px 18px;
+        gap: 12px 17px;
       }
 
       .nav-links .active {
@@ -679,8 +735,8 @@
       .hero-content {
         grid-template-columns: 1fr;
         text-align: center;
-        padding: 55px 22px 35px;
-        gap: 5px;
+        padding: 55px 22px 30px;
+        gap: 10px;
       }
 
       .hero-text {
@@ -688,39 +744,43 @@
         margin: auto;
       }
 
-      .eyebrow {
-        justify-content: center;
-      }
-
       .description {
         margin-left: auto;
         margin-right: auto;
       }
 
-      .features,
+      .stats,
       .hero-buttons {
         justify-content: center;
       }
 
       .hero-visual {
-        min-height: 520px;
-        max-width: 600px;
+        min-height: 560px;
+        max-width: 620px;
         width: 100%;
         margin: auto;
       }
 
       .profile-photo {
-        max-width: 480px;
-        height: 520px;
+        max-width: 490px;
+        height: 560px;
       }
 
       .green-circle {
-        width: 350px;
-        bottom: 75px;
+        width: 370px;
+        height: 370px;
+        bottom: 100px;
+      }
+
+      .green-glow {
+        width: 400px;
+        height: 400px;
+        bottom: 70px;
       }
 
       .signature {
-        right: 15px;
+        right: 12px;
+        bottom: 25px;
       }
 
       .service-grid {
@@ -728,17 +788,19 @@
       }
     }
 
+    /* SMALL MOBILE */
+
     @media (max-width: 520px) {
       .brand {
-        font-size: 21px;
+        font-size: 22px;
       }
 
       .brand-icon {
-        font-size: 35px;
+        font-size: 38px;
       }
 
       .nav-links {
-        gap: 10px 13px;
+        gap: 12px 14px;
       }
 
       .nav-links a {
@@ -749,9 +811,28 @@
         font-size: 11px !important;
       }
 
+      .hero-content {
+        padding: 45px 17px 25px;
+      }
+
+      .eyebrow {
+        font-size: 12px;
+        padding: 9px 15px;
+        margin-bottom: 22px;
+      }
+
       h1 {
-        font-size: 43px;
-        letter-spacing: -2px;
+        font-size: clamp(33px, 8.4vw, 44px);
+        letter-spacing: -1.7px;
+        line-height: 1.18;
+      }
+
+      .heading-line {
+        white-space: normal;
+      }
+
+      .heading-highlight {
+        padding: 0 7px 3px;
       }
 
       .hero-subtitle {
@@ -762,53 +843,62 @@
         font-size: 15px;
       }
 
-      .features {
-        gap: 13px;
+      .stats {
+        gap: 8px;
+        justify-content: space-between;
+        margin-bottom: 30px;
       }
 
-      .feature {
-        padding-right: 10px;
-        gap: 7px;
+      .stat {
+        gap: 5px;
+        padding-right: 7px;
       }
 
-      .feature strong {
-        font-size: 12px;
+      .stat-icon {
+        font-size: 23px;
       }
 
-      .feature small {
-        font-size: 10px;
+      .stat strong {
+        font-size: 16px;
+      }
+
+      .stat small {
+        font-size: 9px;
       }
 
       .hero-buttons {
         flex-direction: column;
-        gap: 13px;
+        gap: 20px;
       }
 
-      .btn {
+      .btn-primary {
         width: 100%;
       }
 
       .hero-visual {
-        min-height: 400px;
+        min-height: 420px;
       }
 
       .profile-photo {
-        max-width: 350px;
-        height: 400px;
+        max-width: 360px;
+        height: 420px;
       }
 
       .green-circle {
         width: 270px;
-        bottom: 55px;
+        height: 270px;
+        bottom: 75px;
+        border-width: 4px;
       }
 
       .green-glow {
         width: 300px;
         height: 300px;
-        bottom: 40px;
+        bottom: 55px;
       }
 
       .floating-card {
+        min-width: 110px;
         padding: 9px 11px;
       }
 
@@ -817,36 +907,53 @@
       }
 
       .floating-card small {
-        font-size: 10px;
+        font-size: 9px;
       }
 
-      .card-one {
-        top: 25px;
+      .card-meta {
+        top: 30px;
         left: 0;
       }
 
-      .card-two {
-        top: 135px;
-        right: 0;
+      .card-roas {
+        top: 125px;
+        right: -2px;
+      }
+
+      .card-sales {
+        right: -2px;
+        bottom: 105px;
+      }
+
+      .meta-symbol {
+        font-size: 25px;
       }
 
       .signature {
-        font-size: 19px;
+        font-size: 34px;
         bottom: 12px;
-        right: 5px;
+        right: 3px;
+      }
+
+      .trust-strip {
+        padding: 5px 15px 25px;
       }
 
       .trust-heading {
-        gap: 10px;
         font-size: 13px;
+        gap: 10px;
       }
 
       .platforms {
-        gap: 17px;
+        gap: 18px 23px;
       }
 
-      .platforms span {
-        font-size: 15px;
+      .platform {
+        font-size: 16px;
+      }
+
+      .platform-symbol {
+        font-size: 23px;
       }
 
       .section {
@@ -862,15 +969,26 @@
       }
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
+    @media (max-width: 360px) {
+      h1 {
+        font-size: 32px;
       }
 
-      *,
-      *::before,
-      *::after {
-        transition-duration: .01ms !important;
+      .stat-icon {
+        display: none;
+      }
+
+      .hero-visual {
+        min-height: 370px;
+      }
+
+      .profile-photo {
+        height: 370px;
+      }
+
+      .green-circle {
+        width: 235px;
+        height: 235px;
       }
     }
   </style>
@@ -883,20 +1001,17 @@
   <header class="navbar">
     <a href="#home" class="brand">
       <span class="brand-icon">F</span>
-      <span>
-        <span class="brand-first">Fida</span>
-        <span class="brand-last">Hussain</span>
-      </span>
+      <span class="brand-name">Fida <span>Hussain</span></span>
     </a>
 
-    <nav class="nav-links" aria-label="Main navigation">
+    <nav class="nav-links">
       <a href="#home" class="active">Home</a>
       <a href="#about">About</a>
       <a href="#services">Services</a>
       <a href="#skills">Skills</a>
       <a href="#results">Results</a>
       <a href="#contact">Contact</a>
-      <a href="#contact" class="nav-cta">Book a Free Audit →</a>
+      <a href="#contact" class="nav-cta">▦ Book a Free Audit →</a>
     </nav>
   </header>
 
@@ -914,8 +1029,10 @@
         </div>
 
         <h1>
-          Stop Paying Meta for Clicks That
-          <span>Never Buy.</span>
+          <span class="heading-line">Stop Paying Meta for</span>
+          <span class="heading-line">
+            Clicks That <span class="heading-highlight">Never Buy.</span>
+          </span>
         </h1>
 
         <h2 class="hero-subtitle">
@@ -927,47 +1044,52 @@
           grow with profitable Facebook and Instagram advertising.
         </p>
 
-        <div class="features">
+        <!-- REAL PERFORMANCE STATISTICS -->
 
-          <div class="feature">
-            <div class="feature-icon">↗</div>
+        <div class="stats">
+
+          <div class="stat">
+            <div class="stat-icon">▥</div>
             <div>
-              <strong>Meta Ads</strong>
-              <small>Strategic Campaigns</small>
+              <strong>$2.63M+</strong>
+              <small>Ad Spend Managed</small>
             </div>
           </div>
 
-          <div class="feature">
-            <div class="feature-icon">▦</div>
+          <div class="stat">
+            <div class="stat-icon">▦</div>
             <div>
-              <strong>Business Growth</strong>
-              <small>Better Marketing</small>
+              <strong>146+</strong>
+              <small>Businesses</small>
             </div>
           </div>
 
-          <div class="feature">
-            <div class="feature-icon">ϟ</div>
+          <div class="stat">
+            <div class="stat-icon">ϟ</div>
             <div>
-              <strong>Performance</strong>
-              <small>Growth Focused</small>
+              <strong>5.3x</strong>
+              <small>Avg ROAS</small>
             </div>
           </div>
 
         </div>
 
         <div class="hero-buttons">
+
           <a href="#contact" class="btn btn-primary">
             ▦ Book Your Free Audit →
           </a>
 
-          <a href="#services" class="btn btn-secondary">
-            Explore My Services
+          <a href="#about" class="btn btn-secondary">
+            <span class="play-icon">▶</span>
+            Watch Intro
           </a>
+
         </div>
 
       </div>
 
-      <!-- PROFILE PHOTO -->
+      <!-- PROFILE IMAGE AND BACKGROUND -->
 
       <div class="hero-visual">
 
@@ -975,12 +1097,26 @@
         <div class="green-glow"></div>
         <div class="green-circle"></div>
 
-        <div class="floating-card card-one">
+        <!-- META ADS CARD -->
+
+        <div class="floating-card card-meta">
+          <div class="meta-symbol">∞</div>
           <strong>Meta Ads</strong>
           <small>Grow Your Business</small>
         </div>
 
-        <div class="floating-card card-two">
+        <!-- ROAS CARD -->
+
+        <div class="floating-card card-roas">
+          <div class="card-icon">↗ ▥</div>
+          <strong>5.3x</strong>
+          <small>Avg ROAS</small>
+        </div>
+
+        <!-- SALES CARD -->
+
+        <div class="floating-card card-sales">
+          <div class="card-icon">↗</div>
           <strong>More Sales</strong>
           <small>Less Wasted Spend</small>
         </div>
@@ -999,20 +1135,41 @@
 
     </section>
 
-    <!-- PLATFORMS -->
+    <!-- TRUSTED PLATFORMS -->
 
     <div class="trust-strip">
 
       <div class="trust-heading">
-        Platforms I Work With
+        Trusted by 146+ Businesses Worldwide
       </div>
 
       <div class="platforms">
-        <span>◈ Shopify</span>
-        <span>∞ Meta</span>
-        <span>♪ TikTok</span>
-        <span>◉ Google Ads</span>
-        <span>◉ WordPress</span>
+
+        <div class="platform">
+          <span class="platform-symbol">S</span>
+          Shopify
+        </div>
+
+        <div class="platform">
+          <span class="platform-symbol">∞</span>
+          Meta
+        </div>
+
+        <div class="platform">
+          <span class="platform-symbol">♪</span>
+          TikTok
+        </div>
+
+        <div class="platform">
+          <span class="platform-symbol">◈</span>
+          Google Ads
+        </div>
+
+        <div class="platform">
+          <span class="platform-symbol">W</span>
+          WordPress
+        </div>
+
       </div>
 
     </div>
@@ -1029,10 +1186,10 @@
     </div>
 
     <div class="about-content">
-      I'm Fida Hussain, a Meta Ads Specialist focused on helping
-      ecommerce brands and service businesses improve their online
-      advertising through thoughtful strategy, campaign management
-      and performance-focused marketing.
+      I'm Fida Hussain, a Meta Ads Specialist with 7 years of
+      experience helping ecommerce brands and service businesses
+      improve their online advertising through thoughtful strategy,
+      campaign management and performance-focused marketing.
     </div>
 
   </section>
@@ -1167,7 +1324,6 @@
         </p>
       </div>
 
-      <!-- Replace the email address below with Fida's real email -->
       <a href="mailto:YOUR_EMAIL@example.com" class="btn btn-primary">
         Contact Me →
       </a>
