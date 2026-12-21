@@ -1,0 +1,404 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Fida Hussain | Meta Ads Specialist</title>
+
+  <meta name="description" content="Fida Hussain helps ecommerce and service businesses grow through Meta advertising and digital marketing.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --navy: #0b1729;
+      --navy-light: #12243a;
+      --lime: #b9f34a;
+      --white: #f7f8fa;
+      --muted: #a7b0bd;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      background:
+        radial-gradient(
+          circle at 78% 48%,
+          rgba(38, 65, 88, 0.35),
+          transparent 35%
+        ),
+        var(--navy);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.12;
+      background-image:
+        linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px);
+      background-size: 55px 55px;
+      mask-image: linear-gradient(to bottom, black, transparent);
+    }
+
+    .navbar {
+      width: 100%;
+      max-width: 1250px;
+      margin: auto;
+      padding: 28px 35px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      z-index: 2;
+    }
+
+    .logo {
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    .logo span {
+      color: var(--lime);
+    }
+
+    .nav-label {
+      color: var(--muted);
+      font-size: 13px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .hero-content {
+      width: 100%;
+      max-width: 1250px;
+      margin: auto;
+      padding: 50px 35px 90px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      gap: 35px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-text {
+      max-width: 650px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--lime);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 30px;
+      height: 2px;
+      background: var(--lime);
+    }
+
+    h1 {
+      font-size: clamp(45px, 6vw, 76px);
+      line-height: 1.08;
+      letter-spacing: -4px;
+      font-weight: 800;
+      margin-bottom: 24px;
+    }
+
+    h1 span {
+      color: var(--lime);
+    }
+
+    .description {
+      max-width: 530px;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.8;
+      margin-bottom: 35px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .btn {
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 15px 25px;
+      border-radius: 5px;
+      font-size: 14px;
+      font-weight: 700;
+      transition: 0.25s ease;
+    }
+
+    .btn-primary {
+      background: var(--lime);
+      color: #101a20;
+    }
+
+    .btn-primary:hover {
+      background: #d0ff78;
+      transform: translateY(-3px);
+    }
+
+    .btn-secondary {
+      color: var(--white);
+      border: 1px solid rgba(255,255,255,.3);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--lime);
+      color: var(--lime);
+    }
+
+    .hero-visual {
+      min-height: 480px;
+      display: flex;
+      justify-content: center;
+      align-items: end;
+      position: relative;
+    }
+
+    .photo-glow {
+      position: absolute;
+      width: 390px;
+      height: 390px;
+      background: rgba(185, 243, 74, 0.09);
+      filter: blur(85px);
+      border-radius: 50%;
+      bottom: 25px;
+    }
+
+    .profile-photo {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 470px;
+      height: 520px;
+      object-fit: contain;
+      object-position: center bottom;
+      display: block;
+      filter: drop-shadow(0 15px 35px rgba(0,0,0,.25));
+    }
+
+    .lime-square {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      background: var(--lime);
+      top: 100px;
+      right: 30px;
+      z-index: 2;
+    }
+
+    .small-dot {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      background: var(--white);
+      border-radius: 50%;
+      left: 20px;
+      top: 190px;
+    }
+
+    .bottom-note {
+      position: absolute;
+      bottom: 25px;
+      left: 35px;
+      color: rgba(255,255,255,.35);
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 850px) {
+      .hero-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding-top: 55px;
+        gap: 20px;
+      }
+
+      .hero-text {
+        margin: auto;
+      }
+
+      .eyebrow {
+        justify-content: center;
+      }
+
+      .description {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-buttons {
+        justify-content: center;
+      }
+
+      .hero-visual {
+        min-height: 390px;
+      }
+
+      .profile-photo {
+        height: 410px;
+        max-width: 390px;
+      }
+
+      h1 {
+        letter-spacing: -2px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .navbar {
+        padding: 22px 20px;
+      }
+
+      .logo {
+        font-size: 20px;
+      }
+
+      .nav-label {
+        font-size: 10px;
+      }
+
+      .hero-content {
+        padding: 45px 20px 75px;
+      }
+
+      h1 {
+        font-size: 44px;
+      }
+
+      .description {
+        font-size: 15px;
+      }
+
+      .hero-buttons {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .hero-visual {
+        min-height: 320px;
+      }
+
+      .profile-photo {
+        height: 340px;
+      }
+
+      .bottom-note {
+        left: 20px;
+        font-size: 9px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="hero">
+
+    <header class="navbar">
+      <div class="logo">FIDA<span>.</span></div>
+      <div class="nav-label">Digital Growth Specialist</div>
+    </header>
+
+    <section class="hero-content">
+
+      <div class="hero-text">
+
+        <div class="eyebrow">
+          Meta Ads Specialist
+        </div>
+
+        <h1>
+          Turning Ads Into
+          <span>Real Growth.</span>
+        </h1>
+
+        <p class="description">
+          I help ambitious ecommerce brands and service businesses
+          turn their marketing spend into measurable, profitable growth
+          through strategic Meta advertising.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#contact" class="btn btn-primary">
+            Let's Work Together →
+          </a>
+
+          <a href="#about" class="btn btn-secondary">
+            Explore My Work
+          </a>
+        </div>
+
+      </div>
+
+      <div class="hero-visual">
+
+        <div class="photo-glow"></div>
+        <div class="lime-square"></div>
+        <div class="small-dot"></div>
+
+        <img
+          src="images/fida-hussain.png"
+          alt="Fida Hussain"
+          class="profile-photo"
+        >
+
+      </div>
+
+    </section>
+
+    <div class="bottom-note">
+      Strategy · Advertising · Growth
+    </div>
+
+  </main>
+
+</body>
+</html>
