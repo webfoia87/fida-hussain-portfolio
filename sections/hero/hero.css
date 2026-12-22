@@ -1,18 +1,23 @@
 /* HERO SECTION — aligned with hero.html and the original reference design.
-   Loaded inside the existing #home.hero section.
+   Loaded inside the actual #home section from index.html.
    Requires --navy, --lime, --white and --muted from css/global.css. */
 
-.hero {
+
+/* ROOT SECTION: index.html uses id="home" and does not add class="hero".
+   Reset the generic section spacing so the hero aligns with the reference. */
+#home {
   position: relative;
   isolation: isolate;
   overflow: hidden;
+  padding: 92px 0 0;
+  scroll-margin-top: 92px;
   color: var(--white, #f8f9fc);
   background:
     radial-gradient(ellipse at 78% 45%, rgba(38,105,28,.25), transparent 40%),
     var(--navy, #041329);
 }
 
-.hero::before {
+#home::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -36,7 +41,7 @@
   max-width: 1650px;
   min-height: 700px;
   margin: 0 auto;
-  padding: 45px 5.5% 12px;
+  padding: 0 5.5%;
 }
 
 .hero-text {
@@ -45,7 +50,7 @@
   min-width: 0;
 }
 
-.hero .eyebrow {
+#home .eyebrow {
   display: inline-flex;
   align-items: center;
   gap: 12px;
@@ -69,22 +74,22 @@
   box-shadow: 0 0 12px var(--lime, #b8f52e);
 }
 
-.hero h1 {
+#home h1 {
   max-width: 900px;
   margin: 0 0 20px;
   color: var(--white, #f8f9fc);
-  font-size: clamp(48px, 5.05vw, 78px);
+  font-size: clamp(48px, 4.6vw, 78px);
   font-weight: 800;
   line-height: 1.04;
   letter-spacing: -3.1px;
 }
 
-.hero .heading-line {
+#home .heading-line {
   display: block;
   white-space: nowrap;
 }
 
-.hero .highlight {
+#home .highlight {
   display: inline-block;
   padding: 0 9px 4px;
   border-radius: 8px;
@@ -102,7 +107,7 @@
   letter-spacing: -.8px;
 }
 
-.hero .description {
+#home .description {
   max-width: 700px;
   margin: 0 0 27px;
   color: var(--muted, #aeb9c9);
@@ -111,7 +116,7 @@
 }
 
 /* PERFORMANCE STATS */
-.hero .stats {
+#home .stats {
   display: flex;
   flex-wrap: nowrap;
   align-items: center;
@@ -121,7 +126,7 @@
   list-style: none;
 }
 
-.hero .stat {
+#home .stat {
   display: flex;
   align-items: center;
   gap: 13px;
@@ -132,13 +137,13 @@
   border-right: 1px solid rgba(184,245,46,.65);
 }
 
-.hero .stat:last-child {
+#home .stat:last-child {
   margin-right: 0;
   padding-right: 0;
   border-right: 0;
 }
 
-.hero .stat-icon {
+#home .stat-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -149,16 +154,16 @@
   line-height: 1;
 }
 
-.hero .stat-buildings {
+#home .stat-buildings {
   font-size: 37px;
 }
 
-.hero .stat-copy {
+#home .stat-copy {
   display: block;
   min-width: 0;
 }
 
-.hero .stat strong {
+#home .stat strong {
   display: block;
   color: var(--white, #f8f9fc);
   font-size: clamp(22px, 2vw, 31px);
@@ -167,7 +172,7 @@
   white-space: nowrap;
 }
 
-.hero .stat small {
+#home .stat small {
   display: block;
   margin-top: 5px;
   color: var(--muted, #aeb9c9);
@@ -184,7 +189,7 @@
   gap: 24px;
 }
 
-.hero .btn {
+#home .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -200,40 +205,40 @@
   transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
 }
 
-.hero .btn-primary {
+#home .btn-primary {
   color: #071426;
   background: var(--lime, #b8f52e);
   box-shadow: 0 0 25px rgba(184,245,46,.22);
 }
 
-.hero .btn-primary:hover {
+#home .btn-primary:hover {
   transform: translateY(-3px);
   box-shadow: 0 0 36px rgba(184,245,46,.42);
 }
 
-.hero .button-icon {
+#home .button-icon {
   font-size: 23px;
   line-height: 1;
 }
 
-.hero .button-arrow {
+#home .button-arrow {
   font-size: 23px;
   line-height: 1;
 }
 
-.hero .btn-secondary {
+#home .btn-secondary {
   gap: 13px;
   padding: 10px 4px;
   border: 0;
   background: transparent;
 }
 
-.hero .btn-secondary:hover {
+#home .btn-secondary:hover {
   color: var(--lime, #b8f52e);
   transform: translateY(-2px);
 }
 
-.hero .play-icon {
+#home .play-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -259,7 +264,7 @@
 .green-glow {
   position: absolute;
   z-index: -2;
-  bottom: 80px;
+  bottom: 48px;
   left: 50%;
   width: 560px;
   height: 560px;
@@ -272,7 +277,7 @@
 .green-circle {
   position: absolute;
   z-index: -1;
-  bottom: 105px;
+  bottom: 58px;
   left: 50%;
   width: min(37vw, 540px);
   height: min(37vw, 540px);
@@ -288,7 +293,7 @@
 .diagonal-shape {
   position: absolute;
   z-index: -1;
-  top: -50px;
+  top: -105px;
   right: -10px;
   width: 250px;
   height: 760px;
@@ -313,8 +318,8 @@
   z-index: 2;
   display: block;
   width: 112%;
-  max-width: 790px;
-  max-height: 730px;
+  max-width: 760px;
+  max-height: 680px;
   height: auto;
   object-fit: contain;
   object-position: bottom center;
@@ -386,7 +391,7 @@
 }
 
 /* WHITE SIGNATURE WITH LIME UNDERLINE */
-.hero .signature {
+#home .signature {
   position: absolute;
   z-index: 5;
   right: 0;
@@ -395,7 +400,7 @@
   border-bottom: 4px solid var(--lime, #b8f52e);
   color: var(--white, #f8f9fc);
   font-family: 'Caveat', cursive;
-  font-size: clamp(38px, 3.6vw, 58px);
+  font-size: clamp(42px, 3.6vw, 58px);
   font-style: normal;
   font-weight: 700;
   line-height: 1;
@@ -408,9 +413,9 @@
   position: relative;
   z-index: 3;
   width: 100%;
-  max-width: 1550px;
+  max-width: 1650px;
   margin: 0 auto;
-  padding: 0 5.5% 42px;
+  padding: 0 4% 18px;
   text-align: center;
 }
 
@@ -419,7 +424,7 @@
   align-items: center;
   justify-content: center;
   gap: 25px;
-  margin: 0 0 26px;
+  margin: 0 0 20px;
   color: var(--white, #f8f9fc);
   font-size: 19px;
   font-weight: 750;
@@ -478,7 +483,7 @@
     gap: 8px;
   }
 
-  .hero h1 {
+  #home h1 {
     font-size: clamp(42px, 5vw, 58px);
     letter-spacing: -2.2px;
   }
@@ -487,21 +492,21 @@
     font-size: clamp(23px, 2.7vw, 31px);
   }
 
-  .hero .description {
+  #home .description {
     font-size: 17px;
   }
 
-  .hero .stat {
+  #home .stat {
     gap: 8px;
     margin-right: 12px;
     padding-right: 12px;
   }
 
-  .hero .stat-icon {
+  #home .stat-icon {
     font-size: 29px;
   }
 
-  .hero .stat strong {
+  #home .stat strong {
     font-size: 21px;
   }
 
@@ -524,7 +529,7 @@
     right: 0;
   }
 
-  .hero .signature {
+  #home .signature {
     font-size: 39px;
     right: 5px;
   }
@@ -536,6 +541,8 @@
 
 /* MOBILE */
 @media (max-width: 800px) {
+  #home { padding-top: 76px; }
+
   .hero-content {
     grid-template-columns: 1fr;
     min-height: auto;
@@ -550,22 +557,22 @@
     margin: 0 auto;
   }
 
-  .hero .eyebrow {
+  #home .eyebrow {
     margin-bottom: 22px;
   }
 
-  .hero h1 {
+  #home h1 {
     max-width: 100%;
     font-size: clamp(39px, 7vw, 58px);
     letter-spacing: -2px;
   }
 
-  .hero .description {
+  #home .description {
     margin-left: auto;
     margin-right: auto;
   }
 
-  .hero .stats,
+  #home .stats,
   .hero-buttons {
     justify-content: center;
   }
@@ -588,7 +595,7 @@
     bottom: 75px;
   }
 
-  .hero .signature {
+  #home .signature {
     right: 7%;
     bottom: 24px;
   }
@@ -609,23 +616,23 @@
     padding: 42px 18px 0;
   }
 
-  .hero .eyebrow {
+  #home .eyebrow {
     gap: 9px;
     padding: 9px 15px;
     font-size: 13px;
   }
 
-  .hero h1 {
+  #home h1 {
     font-size: clamp(32px, 8.4vw, 42px);
     line-height: 1.12;
     letter-spacing: -1.5px;
   }
 
-  .hero .heading-line {
+  #home .heading-line {
     white-space: normal;
   }
 
-  .hero .highlight {
+  #home .highlight {
     padding: 0 5px 3px;
   }
 
@@ -634,33 +641,33 @@
     font-size: 21px;
   }
 
-  .hero .description {
+  #home .description {
     font-size: 15px;
     line-height: 1.55;
   }
 
-  .hero .stats {
+  #home .stats {
     flex-wrap: wrap;
     justify-content: center;
     gap: 10px;
     margin: 22px 0 26px;
   }
 
-  .hero .stat {
+  #home .stat {
     gap: 6px;
     margin-right: 7px;
     padding-right: 8px;
   }
 
-  .hero .stat-icon {
+  #home .stat-icon {
     font-size: 23px;
   }
 
-  .hero .stat strong {
+  #home .stat strong {
     font-size: 17px;
   }
 
-  .hero .stat small {
+  #home .stat small {
     font-size: 10px;
   }
 
@@ -669,17 +676,17 @@
     gap: 12px;
   }
 
-  .hero .btn {
+  #home .btn {
     width: 100%;
     min-height: 55px;
     font-size: 15px;
   }
 
-  .hero .btn-secondary {
+  #home .btn-secondary {
     width: auto;
   }
 
-  .hero .play-icon {
+  #home .play-icon {
     width: 43px;
     height: 43px;
     font-size: 15px;
@@ -738,7 +745,7 @@
     bottom: 100px;
   }
 
-  .hero .signature {
+  #home .signature {
     right: 5px;
     bottom: 10px;
     font-size: 29px;
