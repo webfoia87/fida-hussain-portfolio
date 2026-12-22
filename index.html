@@ -523,7 +523,7 @@ h1{
   align-items:center;
   gap:75px;
   background:
-    radial-gradient(ellipse at 23% 48%,rgba(75,190,20,.16),transparent 32%),
+    radial-gradient(ellipse at 23% 48%,rgba(75,210,20,.25),transparent 38%),
     linear-gradient(115deg,rgba(2,14,29,.2),rgba(3,17,31,.7));
 }
 
@@ -570,8 +570,11 @@ h1{
   inset:8px 8px 8px 8px;
   border:5px solid var(--lime);
   border-radius:38px;
-  transform:rotate(-8deg);
-  box-shadow:0 0 25px rgba(184,245,46,.65),0 0 65px rgba(100,220,25,.35);
+  transform:rotate(8deg);
+  box-shadow:
+    0 0 18px rgba(184,245,46,.85),
+    0 0 42px rgba(100,220,25,.55),
+    0 0 85px rgba(75,210,20,.28);
   z-index:-1;
 }
 
@@ -581,20 +584,20 @@ h1{
   inset:25px -16px -20px 25px;
   border:2px solid rgba(184,245,46,.45);
   border-radius:38px;
-  transform:rotate(-8deg);
+  transform:rotate(8deg);
   z-index:-2;
 }
 
 .about-image{
   display:block;
   width:100%;
-  aspect-ratio:1.08 / 1;
+  aspect-ratio:1.14 / 1;
   object-fit:cover;
-  object-position:center 38%;
+  object-position:center 43%;
   border-radius:30px;
-  transform:rotate(-8deg);
+  transform:rotate(8deg);
   border:2px solid rgba(184,245,46,.8);
-  box-shadow:0 22px 55px rgba(0,0,0,.42);
+  box-shadow:0 18px 45px rgba(0,0,0,.42),0 0 28px rgba(120,230,30,.22);
 }
 
 .about-text{
