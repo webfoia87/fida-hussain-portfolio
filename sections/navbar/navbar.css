@@ -1,0 +1,16 @@
+#navbar{position:fixed;inset:0 0 auto;z-index:50;background:rgba(4,19,41,.88);backdrop-filter:blur(12px);border-bottom:1px solid rgba(184,245,46,.12)}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-weight:700;font-size:1.3rem}.logo span{color:var(--lime)}
+.nav-links{display:flex;gap:30px}.nav-links a:not(.btn){color:var(--grey);font-weight:500;transition:.2s}
+.nav-links a:not(.btn):hover,.nav-links a.active{color:var(--lime)}
+.nav>.btn{padding:10px 22px}.mob-only{display:none}
+.burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer}
+.burger span{display:block;width:24px;height:2px;background:var(--white);margin:6px auto;transition:.3s}
+@media(max-width:900px){
+.burger{display:block}.nav>.btn{display:none}.mob-only{display:block;padding-top:8px}
+.nav-links{position:absolute;top:72px;inset-inline:0;flex-direction:column;gap:0;background:var(--navy2);padding:0 20px;max-height:0;overflow:hidden;visibility:hidden;transition:.3s}
+#navbar.open .nav-links{max-height:440px;visibility:visible;padding:8px 20px 20px}
+.nav-links a:not(.btn){display:block;padding:13px 0}
+#navbar.open .burger span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+#navbar.open .burger span:nth-child(2){opacity:0}
+#navbar.open .burger span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}}

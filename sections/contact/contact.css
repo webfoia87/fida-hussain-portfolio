@@ -1,0 +1,9 @@
+#contact{background:var(--navy2)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.contact-grid .hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.form{display:grid;gap:16px;background:var(--navy);padding:30px;border-radius:22px;border:1px solid rgba(184,245,46,.25);scroll-margin-top:96px}
+.form label{display:grid;gap:6px;font-weight:500;font-size:.9rem;color:var(--grey)}
+.form input,.form textarea{background:var(--navy2);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:13px 15px;color:var(--white);font:inherit}
+.form input:focus,.form textarea:focus{outline:none;border-color:var(--lime)}
+#form-status{min-height:1.4em;font-size:.9rem;color:var(--orange)}
+@media(max-width:900px){.contact-grid{grid-template-columns:1fr;gap:36px}}
