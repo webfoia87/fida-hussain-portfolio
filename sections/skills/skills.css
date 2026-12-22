@@ -1,5 +1,1 @@
-#skills{background:var(--navy2)}
-.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:44px}
-.chips li{padding:18px 22px;border:1px solid rgba(184,245,46,.3);border-radius:14px;background:rgba(4,19,41,.6);font-weight:700;display:flex;align-items:center;gap:12px;transition:.25s}
-.chips li::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px var(--lime);flex:none}
-.chips li:hover{border-color:var(--lime);transform:translateY(-3px)}
+<div class="container"><div class="head reveal"><p class="eyebrow">Skills</p><h2>Skills &amp; <span>Expertise.</span></h2><p class="lead">The tools and disciplines behind every campaign I manage.</p></div><ul class="chips"><li class="reveal">Meta Ads Manager</li><li class="reveal">Facebook Advertising</li><li class="reveal">Instagram Advertising</li><li class="reveal">Audience Research</li><li class="reveal">Campaign Strategy</li><li class="reveal">Ad Creative Strategy</li><li class="reveal">Campaign Optimization</li><li class="reveal">Performance Analysis</li></u
