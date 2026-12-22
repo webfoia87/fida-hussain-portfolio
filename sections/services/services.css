@@ -8,9 +8,9 @@
   padding: 0;
   color: #f8f9fc;
   background:
-    radial-gradient(ellipse at 78% 15%, rgba(40, 112, 16, .20), transparent 34%),
-    radial-gradient(ellipse at 3% 90%, rgba(93, 190, 14, .16), transparent 24%),
-    #030b0b;
+    radial-gradient(ellipse at 78% 15%, rgba(40, 112, 16, .18), transparent 34%),
+    radial-gradient(ellipse at 3% 90%, rgba(93, 190, 14, .13), transparent 24%),
+    linear-gradient(135deg, #071b35 0%, var(--navy, #041329) 48%, #061832 100%);
 }
 
 #services::before,
@@ -49,7 +49,7 @@
 
 .services-stage {
   display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(390px, .92fr);
+  grid-template-columns: minmax(0, 1.18fr) minmax(420px, .82fr);
   align-items: center;
   gap: clamp(20px, 3vw, 52px);
   min-height: 390px;
@@ -88,10 +88,16 @@
   max-width: 830px;
   margin: 0;
   color: #f8f9fc;
-  font-size: clamp(42px, 4.35vw, 70px);
+  font-size: clamp(40px, 3.7vw, 62px);
   font-weight: 800;
   line-height: 1.02;
   letter-spacing: -.045em;
+}
+
+/* Keep the title to exactly two deliberate desktop lines. */
+.services-title-line {
+  display: block;
+  white-space: nowrap;
 }
 
 .services-highlight {
@@ -366,28 +372,33 @@
   animation: servicesTileFloat 4.5s ease-in-out infinite;
 }
 
-.services-facebook span {
-  color: #1877f2;
-  font-family: Arial, sans-serif;
-  font-size: 66px;
-  font-weight: 800;
-  line-height: 1;
-  text-shadow: 0 3px 0 #063e93;
-  transform: translateY(8px);
+.services-facebook {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+.services-facebook svg {
+  display: block;
+  width: 68px;
+  height: 68px;
+  filter: drop-shadow(0 10px 18px rgba(0,0,0,.38));
 }
 
 .services-instagram {
   top: -2%;
   right: 8%;
-  background: linear-gradient(145deg, rgba(31,46,77,.97), rgba(7,15,32,.98));
-  border-color: rgba(234,174,255,.85);
+  background: transparent;
+  border: 0;
+  box-shadow: none;
   animation: servicesTileFloat 5s ease-in-out -1.5s infinite;
 }
 
 .services-instagram svg {
-  width: 43px;
-  height: 43px;
-  filter: drop-shadow(0 0 8px rgba(219,80,194,.6));
+  display: block;
+  width: 70px;
+  height: 70px;
+  filter: drop-shadow(0 10px 18px rgba(0,0,0,.4));
 }
 
 .services-performance-panel,
@@ -519,8 +530,8 @@
   border: 1px solid rgba(184,245,46,.78);
   border-radius: 24px;
   background:
-    radial-gradient(ellipse at 0 0, rgba(111,222,18,.13), transparent 56%),
-    linear-gradient(145deg, rgba(10,25,23,.98), rgba(3,12,13,.98));
+    radial-gradient(ellipse at 0 0, rgba(111,222,18,.12), transparent 56%),
+    linear-gradient(145deg, rgba(13,32,60,.98), rgba(7,24,48,.98));
   box-shadow: 0 0 17px rgba(184,245,46,.12), inset 0 0 24px rgba(184,245,46,.035);
   transition: transform .28s ease, border-color .28s ease, box-shadow .28s ease;
 }
@@ -633,16 +644,38 @@
   }
 
   .services-stage {
-    grid-template-columns: minmax(0, 1fr) minmax(340px, .85fr);
-    gap: 12px;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .services-intro {
+    text-align: center;
   }
 
   .services-intro h2 {
-    font-size: clamp(38px, 4.7vw, 54px);
+    max-width: 940px;
+    margin-left: auto;
+    margin-right: auto;
+    font-size: clamp(40px, 5vw, 58px);
+  }
+
+  .services-lead {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .services-actions {
+    justify-content: center;
   }
 
   .services-visual {
-    height: 330px;
+    width: min(100%, 620px);
+    height: 340px;
+    margin: 0 auto;
+  }
+
+  .services-cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .services-meta-stage {
@@ -691,7 +724,7 @@
   }
 
   .services-intro h2 {
-    font-size: clamp(36px, 7.5vw, 54px);
+    font-size: clamp(34px, 6.3vw, 50px);
     line-height: 1.08;
   }
 
@@ -771,8 +804,12 @@
   }
 
   .services-intro h2 {
-    font-size: clamp(32px, 8.1vw, 42px);
+    font-size: clamp(25px, 6.5vw, 33px);
     letter-spacing: -.04em;
+  }
+
+  .services-title-line {
+    white-space: nowrap;
   }
 
   .services-highlight {
