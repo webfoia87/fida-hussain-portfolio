@@ -523,7 +523,7 @@ h1{
   align-items:center;
   gap:75px;
   background:
-    radial-gradient(ellipse at 23% 48%,rgba(75,210,20,.25),transparent 38%),
+    radial-gradient(ellipse at 23% 48%,rgba(75,190,20,.16),transparent 32%),
     linear-gradient(115deg,rgba(2,14,29,.2),rgba(3,17,31,.7));
 }
 
@@ -555,49 +555,50 @@ h1{
   background-size:20px 20px;
 }
 
+/* ABOUT IMAGE FRAME - ANGLED REFERENCE SHAPE */
 .about-image-wrap{
   position:relative;
   width:100%;
   max-width:540px;
+  aspect-ratio:1.08 / 1;
   margin:0 auto;
-  padding:12px;
   isolation:isolate;
+  filter:
+    drop-shadow(0 0 13px rgba(184,245,46,.75))
+    drop-shadow(0 0 35px rgba(100,220,25,.42));
 }
 
 .about-image-wrap::before{
   content:"";
   position:absolute;
-  inset:8px 8px 8px 8px;
-  border:5px solid var(--lime);
-  border-radius:38px;
-  transform:rotate(8deg);
-  box-shadow:
-    0 0 18px rgba(184,245,46,.85),
-    0 0 42px rgba(100,220,25,.55),
-    0 0 85px rgba(75,210,20,.28);
+  inset:0;
+  background:var(--lime);
+  clip-path:polygon(0 0, 88% 13%, 100% 86%, 13% 100%);
   z-index:-1;
 }
 
 .about-image-wrap::after{
   content:"";
   position:absolute;
-  inset:25px -16px -20px 25px;
-  border:2px solid rgba(184,245,46,.45);
-  border-radius:38px;
-  transform:rotate(8deg);
+  inset:5px -18px -22px 12px;
+  background:rgba(184,245,46,.24);
+  clip-path:polygon(0 0, 88% 13%, 100% 86%, 13% 100%);
   z-index:-2;
 }
 
 .about-image{
+  position:absolute;
   display:block;
-  width:100%;
-  aspect-ratio:1.14 / 1;
+  inset:7px;
+  width:calc(100% - 14px);
+  height:calc(100% - 14px);
   object-fit:cover;
-  object-position:center 43%;
-  border-radius:30px;
-  transform:rotate(8deg);
-  border:2px solid rgba(184,245,46,.8);
-  box-shadow:0 18px 45px rgba(0,0,0,.42),0 0 28px rgba(120,230,30,.22);
+  object-position:center 42%;
+  clip-path:polygon(0 0, 88% 13%, 100% 86%, 13% 100%);
+  border:0;
+  border-radius:0;
+  transform:none;
+  box-shadow:none;
 }
 
 .about-text{
@@ -762,10 +763,13 @@ h1{
     gap:42px;
   }
 
-  .about-image-wrap{width:92%;padding:8px}
-  .about-image-wrap::before{border-width:4px;border-radius:25px}
-  .about-image-wrap::after{border-radius:25px}
-  .about-image{border-radius:20px;aspect-ratio:1 / 1;object-position:center 35%}
+  .about-image-wrap{
+    width:92%;
+    aspect-ratio:1 / 1;
+  }
+  .about-image{
+    object-position:center 38%;
+  }
   .about-kicker{font-size:14px;padding:8px 16px;margin-bottom:18px}
   .about-kicker span{width:13px;height:13px;flex-basis:13px}
   .about-title{font-size:clamp(35px,9vw,46px);letter-spacing:-1.6px}
