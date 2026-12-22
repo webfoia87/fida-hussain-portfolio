@@ -775,3 +775,12 @@
     max-width: 30px;
   }
 }
+/* FINAL HEADING COLOR OVERRIDE */
+#home .hero-content .hero-text h1 .heading-line {
+  color: #f8f9fc !important;
+}
+
+#home .hero-content .hero-text h1 .highlight {
+  color: #071426 !important;
+  background-color: #b8f52e !important;
+}
