@@ -34,6 +34,40 @@ function setup() {
   $$('.reveal').forEach(el => rev.observe(el));
   const y = $('#year'); if (y) y.textContent = new Date().getFullYear();
 
+  // Count skill percentages from zero when each skill card enters the viewport.
+  const skillValues = $$('.skills-percent[data-skill-value]');
+  if (skillValues.length) {
+    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const countSkill = el => {
+      const target = Number(el.dataset.skillValue);
+      if (!Number.isFinite(target)) return;
+      const progressbar = el.closest('.skills-card')?.querySelector('.skills-progress-track');
+      if (reducedMotion) {
+        el.textContent = `${target}%`;
+        if (progressbar) progressbar.setAttribute('aria-valuenow', String(target));
+        return;
+      }
+      const duration = 1450;
+      const startTime = performance.now();
+      const tick = now => {
+        const progress = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = Math.round(target * eased);
+        el.textContent = `${current}%`;
+        if (progressbar) progressbar.setAttribute('aria-valuenow', String(current));
+        if (progress < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+    const skillObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        countSkill(entry.target);
+        skillObserver.unobserve(entry.target);
+      }
+    }), { threshold: .65 });
+    skillValues.forEach(el => skillObserver.observe(el));
+  }
+
   const mail = s => `mailto:${CONFIG.email}?subject=${encodeURIComponent(s)}`;
   if (CONFIG.email) $$('[data-contact]').forEach(a => { a.href = mail('Free Meta Ads Audit'); });
   const form = $('#contact-form'), status = $('#form-status');
