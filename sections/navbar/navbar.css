@@ -1,6 +1,9 @@
 #navbar{position:fixed;inset:0 0 auto;z-index:50;background:rgba(4,19,41,.88);backdrop-filter:blur(12px);border-bottom:1px solid rgba(184,245,46,.12)}
 .nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.logo{font-weight:700;font-size:1.3rem}.logo span{color:var(--lime)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.3rem;white-space:nowrap}
+.logo-icon{color:var(--orange);font-size:2rem;line-height:1;font-weight:800;font-style:italic}
+.logo-name{color:var(--white)}
+.logo-name span{color:var(--lime)}
 .nav-links{display:flex;gap:30px}.nav-links a:not(.btn){color:var(--grey);font-weight:500;transition:.2s}
 .nav-links a:not(.btn):hover,.nav-links a.active{color:var(--lime)}
 .nav>.btn{padding:10px 22px}.mob-only{display:none}
