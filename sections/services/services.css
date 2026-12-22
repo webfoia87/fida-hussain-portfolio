@@ -980,7 +980,15 @@
   0%, 100% { box-shadow: 0 0 8px rgba(184,245,46,.55); }
   50% { box-shadow: 0 0 20px rgba(184,245,46,1); }
 }
+/* Final Services Heading Color Fix */
+#services .services-intro h2 .services-title-line {
+  color: #f8f9fc !important;
+}
 
+#services .services-intro h2 .services-highlight {
+  color: #071426 !important;
+  background: #b8f52e !important;
+}
 @keyframes servicesDotFloat {
   0%, 100% { translate: 0 0; opacity: .55; }
   50% { translate: 0 -14px; opacity: 1; }
