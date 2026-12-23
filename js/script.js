@@ -79,6 +79,40 @@ function setup() {
     location.href = `${mail('Message from ' + d.get('name'))}&body=${encodeURIComponent(`${d.get('message')}\n\nFrom: ${d.get('name')} (${d.get('email')})`)}`;
     status.style.color = 'var(--lime)'; status.textContent = 'Opening your email app…';
   });
+  initResults();
   if (location.hash) { try { $(location.hash)?.scrollIntoView(); } catch (e) {} }
 }
+function initResults() {
+  const sec = $('#results'); if (!sec) return;
+  const motion = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const nums = $$('.rs-n', sec);
+  if (motion) nums.forEach(n => { n.textContent = (n.dataset.pre || '') + (0).toFixed(+n.dataset.dec || 0) + (n.dataset.suf || ''); });
+  const play = () => {
+    sec.classList.add('rs-in');
+    if (!motion) return;
+    nums.forEach(n => {
+      const to = +n.dataset.to, dec = +n.dataset.dec || 0, t0 = performance.now();
+      const tick = t => { const p = Math.min((t - t0) / 1700, 1);
+        n.textContent = (n.dataset.pre || '') + (to * (1 - Math.pow(1 - p, 3))).toFixed(dec) + (n.dataset.suf || '');
+        if (p < 1) requestAnimationFrame(tick); };
+      setTimeout(() => requestAnimationFrame(tick), 600);
+    });
+  };
+  if (!('IntersectionObserver' in window)) return play();
+  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { play(); io.disconnect(); } }, { threshold: .2 });
+  io.observe(sec);
+  if (motion && matchMedia('(hover: hover) and (pointer: fine)').matches && innerWidth > 1000) {
+    const stage = $('.rs-stage', sec);
+    sec.addEventListener('pointermove', e => { const r = stage.getBoundingClientRect();
+      stage.style.setProperty('--mx', ((e.clientX - r.left) / r.width - .5).toFixed(3));
+      stage.style.setProperty('--my', ((e.clientY - r.top) / r.height - .5).toFixed(3)); });
+    $$('.rs-card', sec).forEach(c => {
+      c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect();
+        c.style.setProperty('--ry', (((e.clientX - r.left) / r.width - .5) * 8).toFixed(1) + 'deg');
+        c.style.setProperty('--rx', (-((e.clientY - r.top) / r.height - .5) * 8).toFixed(1) + 'deg'); });
+      c.addEventListener('pointerleave', () => { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); });
+    });
+  }
+}
+
 start();
