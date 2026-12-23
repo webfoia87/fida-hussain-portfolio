@@ -542,3 +542,127 @@
   #contact .ct-contact-item,
   #contact .ct-submit { transition: none; }
 }
+
+
+/* Contact title colour: first line white, "Together" lime. */
+#contact .ct-title > span:first-child {
+  color: #f8f9fc;
+}
+
+/* Preferred reply method selector. */
+#contact .ct-method-group {
+  min-width: 0;
+  margin: 2px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+#contact .ct-method-group legend {
+  margin: 0 0 9px;
+  padding: 0;
+  color: #c6d1df;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+#contact .ct-method-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+#contact .ct-method-option {
+  position: relative;
+  display: block;
+  min-width: 0;
+  cursor: pointer;
+}
+
+#contact .ct-method-option input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+#contact .ct-method-option > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 10px 14px;
+  border: 1px solid rgba(139,181,172,.35);
+  border-radius: 14px;
+  color: #d9e2ec;
+  background: rgba(2,17,34,.62);
+  transition: border-color .22s ease, box-shadow .22s ease, background .22s ease, color .22s ease;
+}
+
+#contact .ct-method-option svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#contact .ct-method-option input:checked + span {
+  color: #f8f9fc;
+  border-color: #b8f52e;
+  background: rgba(184,245,46,.09);
+  box-shadow: 0 0 0 2px rgba(184,245,46,.07), 0 0 18px rgba(184,245,46,.11);
+}
+
+#contact .ct-method-option input:checked + span svg {
+  color: #b8f52e;
+}
+
+#contact .ct-method-option input:focus-visible + span {
+  outline: 2px solid #f8f9fc;
+  outline-offset: 3px;
+}
+
+#contact .ct-contact-panel[hidden] {
+  display: none !important;
+}
+
+#contact .ct-honeypot {
+  position: absolute !important;
+  left: -10000px !important;
+  width: 1px !important;
+  height: 1px !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+#contact .ct-form-status[data-state="success"] {
+  color: #b8f52e;
+}
+
+#contact .ct-form-status[data-state="error"] {
+  color: #ff9a78;
+}
+
+#contact .ct-submit:disabled {
+  opacity: .72;
+  cursor: wait;
+  transform: none;
+  filter: none;
+  box-shadow: none;
+}
+
+@media (max-width: 520px) {
+  #contact .ct-method-options {
+    gap: 8px;
+  }
+
+  #contact .ct-method-option > span {
+    min-height: 48px;
+    padding: 9px 8px;
+    font-size: 14px;
+  }
+}
