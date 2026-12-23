@@ -784,3 +784,293 @@
   color: #071426 !important;
   background-color: #b8f52e !important;
 }
+
+
+/* =========================================================
+   HERO VISUAL — subtle 3D motion layer
+   Only animates the existing portrait, cards and decorations.
+   Layout, copy, buttons, statistics and trusted-platform strip
+   remain unchanged.
+   ========================================================= */
+
+#home .hero-visual {
+  perspective: 1350px;
+  transform-style: preserve-3d;
+}
+
+/* A slow elliptical orbit behind Fida and the floating cards. */
+#home .hero-visual::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  left: 50%;
+  top: 46%;
+  width: 88%;
+  height: 66%;
+  border: 1px solid rgba(184,245,46,.36);
+  border-top-color: rgba(184,245,46,.82);
+  border-bottom-color: rgba(184,245,46,.58);
+  border-radius: 50%;
+  box-shadow:
+    0 0 16px rgba(184,245,46,.15),
+    inset 0 0 20px rgba(184,245,46,.07);
+  pointer-events: none;
+  transform: translate(-50%, -50%) rotate(-22deg);
+  transform-style: preserve-3d;
+  animation: heroOrbitTurn 26s linear infinite;
+}
+
+/* Small ambient light points; intentionally very subtle. */
+#home .hero-visual::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 4% 1% 7%;
+  pointer-events: none;
+  opacity: .62;
+  background:
+    radial-gradient(circle at 12% 24%, rgba(184,245,46,.9) 0 2px, transparent 3px),
+    radial-gradient(circle at 82% 17%, rgba(184,245,46,.8) 0 2px, transparent 3px),
+    radial-gradient(circle at 91% 58%, rgba(184,245,46,.8) 0 2px, transparent 3px),
+    radial-gradient(circle at 18% 73%, rgba(184,245,46,.65) 0 1.5px, transparent 3px),
+    radial-gradient(circle at 69% 83%, rgba(184,245,46,.7) 0 1.5px, transparent 3px);
+  animation: heroParticlesDrift 8s ease-in-out infinite alternate;
+}
+
+@keyframes heroOrbitTurn {
+  from { transform: translate(-50%, -50%) rotate(-22deg); }
+  to   { transform: translate(-50%, -50%) rotate(338deg); }
+}
+
+@keyframes heroParticlesDrift {
+  0%   { opacity: .38; background-position: 0 0, 0 0, 0 0, 0 0, 0 0; }
+  100% { opacity: .72; background-position: 8px -9px, -10px 7px, 7px 11px, -8px 5px, 9px -6px; }
+}
+
+/* Green halo slowly breathes without changing its position. */
+#home .hero-visual .green-glow {
+  animation: heroGlowBreathe 6.5s ease-in-out infinite;
+}
+
+@keyframes heroGlowBreathe {
+  0%, 100% {
+    opacity: .72;
+    filter: blur(105px) brightness(1);
+  }
+  50% {
+    opacity: 1;
+    filter: blur(92px) brightness(1.16);
+  }
+}
+
+/* The circular lime ring gently pulses in place. */
+#home .hero-visual .green-circle {
+  animation: heroCirclePulse 7s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@keyframes heroCirclePulse {
+  0%, 100% {
+    border-color: rgba(184,245,46,.82);
+    box-shadow:
+      0 0 22px rgba(184,245,46,.62),
+      0 0 72px rgba(80,190,20,.38),
+      inset 0 0 42px rgba(184,245,46,.10);
+  }
+  50% {
+    border-color: rgba(213,255,105,1);
+    box-shadow:
+      0 0 34px rgba(184,245,46,.9),
+      0 0 100px rgba(80,190,20,.52),
+      inset 0 0 58px rgba(184,245,46,.17);
+  }
+}
+
+/* Fida's existing profile image gets a very small 3D floating motion. */
+#home .hero-visual .profile-photo {
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  will-change: translate, filter;
+  animation: heroPhotoFloat 7s ease-in-out infinite;
+}
+
+@keyframes heroPhotoFloat {
+  0%, 100% {
+    translate: 0 0 0;
+    filter: drop-shadow(0 10px 30px rgba(0,0,0,.30));
+  }
+  50% {
+    translate: 0 -9px 22px;
+    filter: drop-shadow(0 18px 34px rgba(0,0,0,.38));
+  }
+}
+
+/* Floating glass cards retain their original angles and positions,
+   while gaining independent depth movement and light sweeps. */
+#home .hero-visual .floating-card {
+  overflow: hidden;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  will-change: translate, filter;
+}
+
+#home .hero-visual .floating-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+#home .hero-visual .floating-card::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    112deg,
+    transparent 22%,
+    rgba(255,255,255,.13) 47%,
+    transparent 69%
+  );
+  transform: translateX(-135%);
+  animation: heroCardShine 7.5s ease-in-out infinite;
+}
+
+@keyframes heroCardShine {
+  0%, 34% { transform: translateX(-135%); }
+  62%, 100% { transform: translateX(135%); }
+}
+
+#home .hero-visual .card-one {
+  animation: heroCardFloatOne 6.2s ease-in-out infinite;
+}
+
+#home .hero-visual .card-two {
+  animation: heroCardFloatTwo 5.6s ease-in-out infinite;
+  animation-delay: -1.8s;
+}
+
+#home .hero-visual .card-three {
+  animation: heroCardFloatThree 6.7s ease-in-out infinite;
+  animation-delay: -3.1s;
+}
+
+@keyframes heroCardFloatOne {
+  0%, 100% { translate: 0 0 16px; filter: drop-shadow(0 8px 14px rgba(0,0,0,.16)); }
+  50%      { translate: 0 -12px 30px; filter: drop-shadow(0 17px 20px rgba(0,0,0,.25)); }
+}
+
+@keyframes heroCardFloatTwo {
+  0%, 100% { translate: 0 0 20px; }
+  50%      { translate: 0 -9px 34px; }
+}
+
+@keyframes heroCardFloatThree {
+  0%, 100% { translate: 0 0 14px; }
+  50%      { translate: 0 -13px 28px; }
+}
+
+/* The Meta symbol and upward arrows receive a restrained glow/motion. */
+#home .hero-visual .meta-mark {
+  transform-origin: center;
+  animation: heroMetaGlow 3.8s ease-in-out infinite;
+}
+
+@keyframes heroMetaGlow {
+  0%, 100% { filter: drop-shadow(0 0 2px rgba(22,140,255,.15)); }
+  50%      { filter: drop-shadow(0 0 10px rgba(22,140,255,.55)); }
+}
+
+#home .hero-visual .card-trend {
+  display: inline-block;
+  animation: heroTrendNudge 1.9s ease-in-out infinite;
+}
+
+@keyframes heroTrendNudge {
+  0%, 100% { translate: 0 2px; }
+  50%      { translate: 3px -4px; }
+}
+
+/* Gentle drift on the existing diagonal green shapes. */
+#home .hero-visual .diagonal-shape {
+  transform-origin: center;
+}
+
+#home .hero-visual .diagonal-shape::after {
+  content: "";
+  position: absolute;
+  top: -18%;
+  left: 28%;
+  width: 7px;
+  height: 25%;
+  border-radius: 50%;
+  background: linear-gradient(180deg, transparent, rgba(210,255,105,.75), transparent);
+  filter: blur(3px);
+  opacity: 0;
+  pointer-events: none;
+  animation: heroDiagonalShine 6.5s ease-in-out infinite;
+}
+
+@keyframes heroDiagonalShine {
+  0%, 20% { top: -18%; opacity: 0; }
+  42%     { opacity: .7; }
+  78%, 100% { top: 100%; opacity: 0; }
+}
+
+#home .hero-visual .diagonal-shape-two {
+  animation: heroDiagonalDrift 8s ease-in-out infinite;
+}
+
+@keyframes heroDiagonalDrift {
+  0%, 100% { translate: 0 0; opacity: .82; }
+  50%      { translate: -8px 0; opacity: 1; }
+}
+
+/* Signature stays in its original place and only moves by a few pixels. */
+#home .hero-visual .signature {
+  animation: heroSignatureFloat 5.5s ease-in-out infinite;
+  will-change: translate;
+}
+
+@keyframes heroSignatureFloat {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: 0 -5px; }
+}
+
+/* Keep the existing visual design calm on small screens. */
+@media (max-width: 800px) {
+  #home .hero-visual::before {
+    width: 94%;
+    height: 58%;
+    opacity: .72;
+  }
+
+  #home .hero-visual::after {
+    opacity: .35;
+  }
+
+  #home .hero-visual .card-one,
+  #home .hero-visual .card-two,
+  #home .hero-visual .card-three {
+    animation-duration: 8s;
+  }
+}
+
+/* Accessibility: respect the visitor's reduced-motion preference. */
+@media (prefers-reduced-motion: reduce) {
+  #home .hero-visual::before,
+  #home .hero-visual::after,
+  #home .hero-visual .green-glow,
+  #home .hero-visual .green-circle,
+  #home .hero-visual .profile-photo,
+  #home .hero-visual .floating-card,
+  #home .hero-visual .floating-card::after,
+  #home .hero-visual .meta-mark,
+  #home .hero-visual .card-trend,
+  #home .hero-visual .diagonal-shape::after,
+  #home .hero-visual .diagonal-shape-two,
+  #home .hero-visual .signature {
+    animation: none !important;
+    translate: none !important;
+  }
+}
